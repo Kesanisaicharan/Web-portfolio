@@ -29,3 +29,6 @@ header h1 br{display:none}
 @media(max-width:760px){.hero-stage{height:270px;margin-top:32px}.orbit-scene{transform:translate(-50%,-50%) scale(.82)}.tag-python{left:-60px}.tag-ai{right:-75px}.tag-cloud{left:-48px}}
 @media(max-width:430px){.hero-stage{height:245px}.orbit-scene{transform:translate(-50%,-50%) scale(.7)}.float-tag{font-size:7px}.tag-python{left:-28px}.tag-ai{right:-44px}.tag-cloud{left:-22px}}
 @media(prefers-reduced-motion:reduce){.orbit,.core,.float-tag,.achievement>strong{animation:none!important}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
