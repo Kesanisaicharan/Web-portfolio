@@ -11,6 +11,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     stage.addEventListener('pointerleave',()=>{scene.style.transform='translate(-50%,-50%) rotateX(0) rotateY(0)'});
   }
+  const workspace=document.querySelector('[data-workspace-scene]');
+  const desk=workspace?.querySelector('.desk-object');
+  if(workspace&&desk&&!reduceMotion){
+    workspace.addEventListener('pointermove',event=>{
+      const rect=workspace.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      desk.style.transform='translate(-50%,-40%) rotateX('+(9-y*8)+'deg) rotateY('+(-7+x*13)+'deg)';
+    });
+    workspace.addEventListener('pointerleave',()=>{desk.style.transform='translate(-50%,-40%) rotateX(9deg) rotateY(-7deg)'});
+  }
   const cards=document.querySelectorAll('.project-card,.visual-grid article');
   if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
     cards.forEach(card=>{
